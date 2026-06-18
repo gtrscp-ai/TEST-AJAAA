@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundboard</title>
+<style>
+body{font-family:sans-serif;padding:16px}
+#board{display:grid;grid-template-columns:repeat(auto-fill,180px);gap:12px}
+.card{border:3px solid #000;background:#82e05a;padding:8px}
+.top{display:flex;gap:8px;margin-bottom:12px}
+button{border:2px solid #000}
+.name{margin-top:8px;border:2px solid #000;background:#fff;padding:4px;text-align:center}
+</style></head>
+<body>
+<div class=top><input id=s placeholder="cari"><input id=f type=file multiple accept="audio/*,video/*"></div>
+<div id=board></div>
+<script>
+let cur;
+const board=document.getElementById("board");
+function addBuiltIn(src,name){
+let a=new Audio(src);
+let c=document.createElement("div");
+c.className="card";
+c.innerHTML=`<div style="display:flex;justify-content:space-between">
+<button>▶</button><button>✕</button></div>
+<div class=t>⏱ 0:00</div>
+<input type=range min=0 value=0>
+<button>🔁</button>
+<div class=name></div>`;
+c.querySelector(".name").textContent=name;
+let p=c.querySelector("button");
+let del=c.querySelectorAll("button")[1];
+let seek=c.querySelector("input");
+let loop=c.querySelectorAll("button")[2];
+a.onloadedmetadata=()=>c.querySelector(".t").textContent="⏱ "+Math.floor(a.duration/60)+":"+String(Math.floor(a.duration%60)).padStart(2,"0");
+a.ontimeupdate=()=>seek.value=(a.currentTime/(a.duration||1))*100;
+p.onclick=()=>{ if(cur&&cur!==a) cur.pause(); if(a.paused){a.play();cur=a;p.textContent="❚❚"} else {a.pause();p.textContent="▶"} };
+a.onpause=()=>p.textContent="▶";
+seek.oninput=()=>a.currentTime=(seek.value/100)*(a.duration||0);
+loop.onclick=()=>a.loop=!a.loop;
+del.onclick=()=>{a.pause();c.remove()};
+board.append(c);
+}
+addBuiltIn("assets/MOCO MOCO.opus","MOCO MOCO");
+addBuiltIn("assets/RIZZ.mp3","RIZZ");
+addBuiltIn("assets/WARRR.mp3","WARRR");
+addBuiltIn("assets/arguss.opus","arguss");
+addBuiltIn("assets/byee.mp3","byee");
+addBuiltIn("assets/cokkk.mp3","cokkk");
+addBuiltIn("assets/cry cat.mp3","cry cat");
+addBuiltIn("assets/daisy bell.opus","daisy bell");
+addBuiltIn("assets/hehe.mp4","hehe");
+addBuiltIn("assets/help me.mp3","help me");
+addBuiltIn("assets/hii.mp3","hii");
+addBuiltIn("assets/horror 1.mp4","horror 1");
+addBuiltIn("assets/horror 2.m4a","horror 2");
+addBuiltIn("assets/hpyy.mp4","hpyy");
+addBuiltIn("assets/hte you.mp4","hte you");
+addBuiltIn("assets/i feel fantastic.opus","i feel fantastic");
+addBuiltIn("assets/impostor.mp3","impostor");
+addBuiltIn("assets/loh mas.mp3","loh mas");
+addBuiltIn("assets/machine gun.mp3","machine gun");
+addBuiltIn("assets/medkit.mp4","medkit");
+addBuiltIn("assets/metal pipe.mp3","metal pipe");
+addBuiltIn("assets/pegi kedai.mp3","pegi kedai");
+addBuiltIn("assets/pukul aku.mp3","pukul aku");
+addBuiltIn("assets/punten mamang.mp3","punten mamang");
+addBuiltIn("assets/rampage.opus","rampage");
+addBuiltIn("assets/riz.mp3","riz");
+addBuiltIn("assets/siapa kamu.mp3","siapa kamu");
+addBuiltIn("assets/sonic exe.mp4","sonic exe");
+addBuiltIn("assets/thnk you.mp4","thnk you");
+addBuiltIn("assets/tip toe.opus","tip toe");
+addBuiltIn("assets/tolong kaki.mp3","tolong kaki");
+addBuiltIn("assets/uda bg.m4a","uda bg");
+addBuiltIn("assets/upin ipin.mp4","upin ipin");
+document.getElementById("f").onchange=e=>[...e.target.files].forEach(f=>addBuiltIn(URL.createObjectURL(f),f.name));
+document.getElementById("s").oninput=e=>document.querySelectorAll(".card").forEach(x=>x.style.display=x.innerText.toLowerCase().includes(e.target.value.toLowerCase())?"":"none");
+</script></body></html>
